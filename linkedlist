@@ -15,4 +15,32 @@ staffnode* head;
 public:
 stafflist():head(nullptr){}
 bool addstaff(int id,const string& name,bool available){
-if(findstaff(id)!=nullptr)
+if(findstaff(id)!=nullptr){
+cout<<"Staff ID already exists"<<endl;
+return false;
+}
+
+staffnode* newnode= new staffnode;
+newnode->data.id=id;
+newnode->data.name=name;
+newnode->data.available=available;
+newnode->next=nullptr;
+
+if(head==nullptr){
+head=newnode;
+}
+else{
+staffnode* current=head;
+
+while(current->next!=nulptr){
+current = current->next;
+}
+current->next=newnode;
+}
+cout<<"Staff added successfully"<<endl;
+return true;
+}
+
+
+
+
