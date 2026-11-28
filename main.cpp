@@ -179,7 +179,7 @@ head=newnode;
 else{
 staffnode* current=head;
 
-while(current->next!=nulptr){
+while(current->next!=nullptr){
 current = current->next;
 }
 current->next=newnode;
