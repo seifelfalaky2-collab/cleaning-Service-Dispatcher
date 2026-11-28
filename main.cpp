@@ -382,10 +382,84 @@ cout << "Service: " << result->data.servicetype << endl;
     }
 };
 
+int main(){
 
+stack completedvisits;
+queue pendingrequest;
+stafflist staff;  
+bst requesttree;
 
+staff.addstaff(1,"saif",true);  
+staff.addstaff(2,"Esaf",true);  
+staff.addstaff(3,"Khaled",false);  
+staff.addstaff(4,"Omar",true);  
+staff.addstaff(5,"Anton",false);
 
+int choice;
 
+do{
+  cout<<endl<<"================="<<endl;
+
+  cout<<endl<<"CLEANING SERVICE DISPATCHER"<<endl;
+
+  cout<<endl<<"================="<<endl;
+
+  cout<<"1.Add Service Request"<<endl;
+  cout<<"2.Process Next Request"<<endl;
+  cout<<"3.Display Pending Request"<<endl;
+  cout<<"4.Display Completed Visits"<<endl;
+  cout<<"5.Add Staff"<<endl;
+  cout<<"6.Delete Staff"<<endl;
+  cout<<"7.Search Staff"<<endl;
+  cout<<"8.Display Staff"<<endl;
+  cout<<"9.Find Available Worker"<<endl;
+  cout<<"10.Make Staff Busy"<<endl;
+  cout<<"11.Make Staff Available"<<endl;
+  cout<<"12.Search Request by ID"<<endl;
+  cout<<"13.Exit"<<endl;
+  cout<<endl<<"Enter your choice: ";
+  cin>>choice;
+
+switch(choice){
+case 1:{
+  
+}
+case 2:{
+  
+}
+case 3:{
+  
+}
+case 4:{
+  
+}
+case 5:{
+  
+}
+case 6:{
+  
+}
+case 7:{
+  
+}
+case 8:{
+  
+}
+case 9:{
+  
+}
+case 10:{
+  
+}
+case 11:{
+  
+}
+case 12:{
+  
+}
+case 13:{
+  
+}
 
 
 
