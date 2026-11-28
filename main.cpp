@@ -103,13 +103,13 @@ arr[rear] = r;
  return true;
   }
 
-   bool dequeue(request& r) {
-   if (isempty()) {
-  cout << "Waiting list is empty" << endl;
-   return false;
+bool dequeue(request& r) {
+if (isempty()) {
+cout << "Waiting list is empty" << endl;
+return false;
   }
 
- r = arr [front];
+r = arr [front];
 if(count==1) {
 front = rear = -1;
 }
