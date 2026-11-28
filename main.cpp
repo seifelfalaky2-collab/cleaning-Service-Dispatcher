@@ -312,7 +312,106 @@ current=current->next;
       }
    }
 };
-        
+
+class bst {
+private:
+struct node {
+request data:
+node*left:
+node*right:
+node ( const request & r) : data (r),left(nullptr),right(nullptr) {}
+}:
+node * root:
+node*insert(node*current,const request & r) {
+if ( current == nullptr) {
+return new node (r):
+  }
+if(r.id < current-> data.id ) {
+current->left = insert (current -> left,r):
+  }
+else if (r.id < current-> data.id ) 
+{
+current->right = insert (current -> right,r):
+}
+return current:
+  }
+node*search(node*current,int id ) const {
+  if ( current == nullptr || current _> data.id == id) {
+return current:
+  }
+if(id<current-> data>id) {
+return search ( current ->left,id):
+  }
+return search ( current ->right,id):
+  }
+void destroy(node* current) {
+if (current == nullptr) {
+return;
+}
+ destroy(current->left);
+ destroy(current->right);
+delete current;
+}
+
+public:
+bst() : root(nullptr) {}
+~bst() {
+  destroy(root);
+}
+bool requestexists(int id) const {
+return search(root, id) != nullptr;
+}
+bool insertrequest(const request& r) {
+if (search(root, r.id) != nullptr) {
+  return false;
+}
+ root = insert(root, r);
+  return true;
+}
+void searchrequest(int id) const {
+node* result = search(root, id);
+ if (result == nullptr) {
+cout << "Request not found" << endl;
+return;
+ }
+  
+cout << "Request found" << endl;
+cout << "ID: " << result->data.id << endl;
+cout << "Customer: " << result->data.customername << endl;
+cout << "Service: " << result->data.servicetype << endl;
+    }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
