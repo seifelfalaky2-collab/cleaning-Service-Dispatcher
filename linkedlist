@@ -1,1 +1,5 @@
-
+struct staff{
+int id;
+string name;
+bool available;
+};
