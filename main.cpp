@@ -385,7 +385,7 @@ cout << "Service: " << result->data.servicetype << endl;
 int main(){
 
 stack completedvisits;
-queue pendingrequest;
+queue pendingrequests;
 stafflist staff;  
 bst requesttree;
 
@@ -422,42 +422,139 @@ do{
 
 switch(choice){
 case 1:{
+  request r;
+  cout<<"Enter Request ID: ";
+  cin>>r.id;
   
+  if(r.id<=0){
+    cout<<"Request ID must be positive"<<endl;
+    break;
+  }
+
+  if(requesttree.requestexists(r.id)){
+    cout<<"Request ID already exist . Please use another ID"<<endl;
+    break;
+  }
+
+  cout<<"Enter Customer Name: ";
+  getline(cin>>ws,r.customername);
+  
+if(r.customername.empty()){
+    cout<<"Customer name cannot be empty"<<endl;
+    break;
+  }
+
+  cout<<"Enter Service Type: ";
+  getline(cin>>ws,r.servicetype);
+  
+ if(r.servicetype.empty()){
+    cout<<"Service type cannot be empty"<<endl;
+    break;
+  }
+
+  if(requesttree.insertrequest(r)){
+    pendingrequests.enqueue(r);
+  }
+   else{
+     cout<<"This request ID already exist"<<endl;
+   
+   }
+  break;
 }
+
 case 2:{
+  staffnode* worker=staff.findAvailableWorker();
+  if(worker==nullptr){
+    cout<<"No available workers. Request remain in the waiting list."<<endl
+      break;
+  }
   
+  request r;
+
+  if( pendingrequests.dequeue(r)){
+    cout<<endl<<"Processing Request:"<<endl;
+    cout<<"ID"<<r.id<<endl;
+    cout<<"Customer"<<r.customername<<endl;
+    cout<<"Service"<<r.servicetype<<endl;
+    cout<<"Worker:"<<worker->data.name<<endl;
+     
+    worker->data.available=false;
+     
+    completedvisits.push(r);
+  }
+ break;
 }
+
 case 3:{
-  
+  pendingrequests.display();
+  break;
 }
+
 case 4:{
-  
+  completedvisits.display();
+  break;
 }
+
 case 5:{
+  int id;
+  string name;
+  int status;
+
+  cout<<"Enter Staff ID: ";
+  cin>>id;
+  if(id<=0){
+    cout<<"Staff ID must be positive"<<endl;
+    break;
+  }
+
+  cout<<"Enter Staff name: ";
+  getline(cin>>ws,name);
   
+ if(name.empty()){
+    cout<<"Staff name cannot be empty"<<endl;
+    break;
+  }
+  
+  cout<<"Available?(1=yes,0=no):";
+  cin>>status;
+  
+  if(status!=0 && status!=1){
+    cout<<"Status must be 1 or 0"<<endl;
+    break;
+  }
+  staff.addstaff(id,name,status==1);
+  break;
 }
+  
 case 6:{
   
 }
+  
 case 7:{
   
 }
+  
 case 8:{
   
 }
+  
 case 9:{
   
 }
+  
 case 10:{
   
 }
+  
 case 11:{
   
 }
+  
 case 12:{
   
 }
-case 13:{
+  
+case 13:
   
 }
 
