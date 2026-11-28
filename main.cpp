@@ -142,10 +142,176 @@ for(int j =0: j< count : j++) {
   cout << "------------------------------------" << endl;
 
 i = (i+1) % MAX_SIZE;
+  
       }
     }
 }:
 
+struct staff{
+int id;
+string name;
+bool available;
+};
+
+struct staffnode{
+staff data;
+staffnode* next;
+};
+
+class stafflist{
+private:
+staffnode* head;
+public:
+stafflist():head(nullptr){}
+bool addstaff(int id,const string& name,bool available){
+if(findstaff(id)!=nullptr){
+cout<<"Staff ID already exists"<<endl;
+return false;
+}
+
+staffnode* newnode= new staffnode;
+newnode->data.id=id;
+newnode->data.name=name;
+newnode->data.available=available;
+newnode->next=nullptr;
+
+if(head==nullptr){
+head=newnode;
+}
+else{
+staffnode* current=head;
+
+while(current->next!=nulptr){
+current = current->next;
+}
+current->next=newnode;
+}
+cout<<"Staff added successfully"<<endl;
+return true;
+}
+
+staffnode* findstaff(int id) const{
+staffnode* current=head;
+
+while(current!=nullptr){
+if(current->data.id==id){
+return current;
+}
+  current=current->next;
+}
+ return nullptr;
+}
+
+bool deletestaff(int id){
+
+if(head==nullptr){
+cout<<"staff list is empty"<<endl;
+return false;
+}
+staffnode* current=head;
+staffnode* previous=nullptr;
+
+while(current != nullptr && current->data.id!=id){
+previous=current;
+current=current->next;
+}
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+if(previous==nullptr){
+head=current->next;
+}
+ else{
+previous->next=current->next;
+  }
+ delete current;
+cout<<"Staff deleted successfully"<<endl;
+return true;
+}
+
+void searchstaff(int id) const{
+staffnode* current= findstaff(id);
+
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return;
+}
+
+cout<<endl<<"Staff found"<<endl;
+cout<<"ID:"<<current->data.id<<endl;
+cout<<"Name:"<<current->data.name<<endl;
+cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
+}
+
+staffnode* findAvailableWorker()const{
+staffnode* current=head;
+
+while(current!=nullptr){
+
+if(current->data.available){
+return current;
+}
+current=current->next;
+}
+return nullptr;
+}
+
+bool makebusy(int id){
+staffnode* current= findstaff(id);
+
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+
+if(!current->data.available){
+cout<<"Staff is already busy"<<endl;
+return false;
+}
+current->data.available=false;
+cout<<"Staff status changed to busy"<<endl;
+return true;
+}
+
+bool makeavailable(int id){
+staffnode* current= findstaff(id);
+
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+
+current->data.available=true;
+cout<<"Staff status changed to Available"<<endl;
+return true;
+}
+
+void display()const{
+if(head==nullptr){
+cout<<"There is no staff"<<endl;
+return ;
+}
+cout<<"--Staff Availability--"<<endl;
+staffnode* current= head;
+
+while(current!=nullptr){
+cout<<"Staff ID:"<<current->data.id<<endl;
+cout<<"Name:"<<current->data.name<<endl;
+cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
+cout<<"--------"<<endl;
+current=current->next;
+}
+}
+
+~stafflist(){
+ while(head!=nullptr){
+   staffnode* temp=head;
+   head=head->next;
+   delete temp;
+      }
+   }
+};
         
 
 
