@@ -66,7 +66,7 @@ cout<<"------------------------------------------"<<endl;
      }
 };
 
-class queue {
+class queue{
 private:
 request arr [MAX_SIZE];
 int front;
@@ -135,15 +135,15 @@ cout<<"No Pending requests"<<endl;
   }
 cout<<"Pending requests:"<<endl;
   int i = front;
-for(int j =0: j< count : j++){
+for(int j =0;j<count;j++){
   cout<<"ID:"<<arr[i].id<<endl;
   cout << "Customer: " << arr[i].customername << endl;
   cout << "Service: " << arr[i].servicetype << endl;
   cout << "------------------------------------" << endl;
  i = (i+1) % MAX_SIZE;
-        }
      }
-   };
+   }
+ };
 
 struct staff{
 int id;
