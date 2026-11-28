@@ -25,7 +25,4 @@ bool isfull() const {
   return top == -1;
 }
 
-kfjgirjgirj
-2333eerdf
 
-hiiii
