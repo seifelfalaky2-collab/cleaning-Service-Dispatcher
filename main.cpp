@@ -43,5 +43,55 @@ r = arr [top--] = r;
 cout<<"Last visit removed"<< endl;
 return true ;
 }
+request peek () const {
+  if(isempty ()) {
+cout<<"There is no history"<<endl;
+return request();
+  }
+return arr[top];
+}
+void display () conest {
+  if (isempty ()) {
+cout<<"There is no data"<<endl;
+return;
+  }
+cout<<endl<<"Recent completed visits "<<endl;
+
+for (int i = top; i>=0; i--) {
+cout<<"ID:"<<arr[i].id<<endl;
+cout<<"Customer:"<<arr[i].customername<<endl;
+cout<<"Service:"<<arr[i].servicetype<<endl;
+cout<<"------------------------------------------"<<endl;
+}
+}
+}:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
