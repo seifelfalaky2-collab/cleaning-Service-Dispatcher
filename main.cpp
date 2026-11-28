@@ -314,33 +314,33 @@ current=current->next;
 class bst {
 private:
 struct node {
-request data:
-node*left:
-node*right:
-node ( const request & r) : data (r),left(nullptr),right(nullptr) {}
-}:
-node * root:
+request data;
+node* left;
+node* right;
+node ( const request& r) : data (r),left(nullptr),right(nullptr) {}
+};
+node* root;
 node*insert(node*current,const request & r) {
 if ( current == nullptr) {
-return new node (r):
+return new node(r);
   }
 if(r.id < current-> data.id ) {
-current->left = insert (current -> left,r):
+current->left = insert (current -> left,r);
   }
-else if (r.id < current-> data.id ) 
+else if (r.id < current-> data.id )
 {
-current->right = insert (current -> right,r):
+current->right = insert (current -> right,r);
 }
-return current:
+return current;
   }
 node*search(node*current,int id ) const {
   if ( current == nullptr || current _> data.id == id) {
-return current:
+return current;
   }
 if(id<current-> data>id) {
-return search ( current ->left,id):
+return search ( current ->left,id);
   }
-return search ( current ->right,id):
+return search ( current ->right,id);
   }
 void destroy(node* current) {
 if (current == nullptr) {
