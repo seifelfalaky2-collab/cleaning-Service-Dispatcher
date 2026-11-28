@@ -138,5 +138,31 @@ cout<<"Staff status changed to Available"<<endl;
 return true;
 }
 
+void display()const{
+if(head==nullptr){
+cout<<"There is no staff"<<endl;
+return ;
+}
+cout<<"--Staff Availability--"<<endl;
+staffnode* current= head;
+
+while(current!=nullptr){
+cout<<"Staff ID:"<<current->data.id<<endl;
+cout<<"Name:"<<current->data.name<<endl;
+cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
+cout<<"--------"<<endl;
+current=current->next;
+}
+}
+
+~stafflist(){
+ while(head!=nullptr){
+   staffnode* temp=head;
+   head=head->next;
+   delete temp;
+      }
+   }
+};
+
 
 
