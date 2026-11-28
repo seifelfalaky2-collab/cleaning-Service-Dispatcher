@@ -66,7 +66,23 @@ cout<<"------------------------------------------"<<endl;
 }
 }:
 
+class queue {
+private:
+request arr [MAX_SIZE];
+int front;
+int rear;
+int count;
 
+
+public:
+queue () : front (-1), rear(-1), count(0) {}
+bool isempty() const {
+  return count == 0;
+}
+bool isfull() const {
+  return count == MAX_SIZE;
+
+}
 
 
 
