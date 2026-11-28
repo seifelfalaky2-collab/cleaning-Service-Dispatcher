@@ -463,7 +463,7 @@ if(r.customername.empty()){
 case 2:{
   staffnode* worker=staff.findAvailableWorker();
   if(worker==nullptr){
-    cout<<"No available workers. Request remain in the waiting list."<<endl
+    cout<<"No available workers. Request remain in the waiting list."<<endl;
       break;
   }
   
