@@ -64,7 +64,7 @@ cout<<"Service:"<<arr[i].servicetype<<endl;
 cout<<"------------------------------------------"<<endl;
        }
      }
-}:
+};
 
 class queue {
 private:
