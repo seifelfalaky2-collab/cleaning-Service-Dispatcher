@@ -79,10 +79,11 @@ queue () : front (-1), rear(-1), count(0) {}
 bool isempty() const {
   return count == 0;
 }
+
 bool isfull() const {
   return count == MAX_SIZE;
-
 }
+
 bool enqueue(const request& r) {
   if (isfull()) { 
 cout << "The waiting list is full" << endl;
@@ -118,7 +119,6 @@ front = (front + 1)% MAX_SIZE;
 }
 count--;
 return true;
-   
 }
 
 request peek() const {
@@ -128,24 +128,22 @@ cout << "No pending requests" << endl;
 }
 return arr[front];
  }
-void display () const {
+void display () const{
   if (isempty()) {
-cout<<"No Pending requests"<<endl:
-  return:
+cout<<"No Pending requests"<<endl;
+  return;
   }
-cout<<"Pending requests:"<<endl:
-  int i = front:
-for(int j =0: j< count : j++) {
-  cout<<"ID:"<<arr[i}.id<<endl:
+cout<<"Pending requests:"<<endl;
+  int i = front;
+for(int j =0: j< count : j++){
+  cout<<"ID:"<<arr[i].id<<endl;
   cout << "Customer: " << arr[i].customername << endl;
   cout << "Service: " << arr[i].servicetype << endl;
   cout << "------------------------------------" << endl;
-
-i = (i+1) % MAX_SIZE;
-  
-      }
-    }
-}:
+ i = (i+1) % MAX_SIZE;
+        }
+     }
+   };
 
 struct staff{
 int id;
