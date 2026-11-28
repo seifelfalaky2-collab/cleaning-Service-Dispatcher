@@ -94,3 +94,49 @@ cout<<"ID:"<<current->data.id<<endl;
 cout<<"Name:"<<current->data.name<<endl;
 cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
 }
+
+staffnode* findAvailableWorker()const{
+staffnode* current=head;
+
+while(current!=nullptr){
+
+if(current->data.available){
+return current;
+}
+current=current->next;
+}
+return nullptr;
+}
+
+bool makebusy(int id){
+staffnode* current= findstaff(id);
+
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+
+if(!current->data.available){
+cout<<"Staff is already busy"<<endl;
+return false;
+}
+current->data.available=false;
+cout<<"Staff status changed to busy"<<endl;
+return true;
+}
+
+bool makeavailable(int id){
+staffnode* current= findstaff(id);
+
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+
+current->data.available=true;
+cout<<"Staff status changed to Available"<<endl;
+return true;
+}
+
+
+
