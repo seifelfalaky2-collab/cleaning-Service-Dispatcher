@@ -81,4 +81,16 @@ cout<<"Staff deleted successfully"<<endl;
 return true;
 }
 
+void searchstaff(int id) const{
+staffnode* current= findstaff(id);
 
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return;
+}
+
+cout<<endl<<"Staff found"<<endl;
+cout<<"ID:"<<current->data.id<<endl;
+cout<<"Name:"<<current->data.name<<endl;
+cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
+}
