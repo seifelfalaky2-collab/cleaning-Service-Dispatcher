@@ -3,3 +3,16 @@ int id;
 string name;
 bool available;
 };
+
+struct staffnode{
+staff data;
+staffnode* next;
+};
+
+class stafflist{
+private:
+staffnode* head;
+public:
+stafflist():head(nullptr){}
+bool addstaff(int id,const string& name,bool available){
+if(findstaff(id)!=nullptr)
