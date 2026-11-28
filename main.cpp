@@ -145,7 +145,7 @@ bool enqueue(const request& r) {
             cout << "ID: " << arr[i].id << endl;
             cout << "Customer: " << arr[i].customername << endl;
             cout << "Service: " << arr[i].servicetype << endl;
-            cout << "------------------------------------" << endl;
+            cout<<"------------------------------------------"<<endl;
 
             i = (i + 1) % MAX_SIZE;
         }
