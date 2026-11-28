@@ -50,8 +50,8 @@ return request();
   }
 return arr[top];
 }
-void display () conest {
-  if (isempty ()) {
+void display () const {
+  if (isempty()) {
 cout<<"There is no data"<<endl;
 return;
   }
