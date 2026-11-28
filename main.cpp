@@ -527,35 +527,75 @@ case 5:{
 }
   
 case 6:{
-  
+  int id;
+ cout<<"Enter Staff ID to delete: ";
+  cin>>id;
+  staff.deletestaff(id);
+  break;
 }
   
 case 7:{
-  
+   int id;
+ cout<<"Enter Staff ID to search: ";
+  cin>>id;
+  staff.searchstaff(id);
+  break;
 }
   
 case 8:{
-  
+   staff.display();
+  break;
 }
   
 case 9:{
-  
+  staffnode* worker=staff.findAvailableWorker();
+  if(worker!=nullptr){
+    cout<<endl<<"Available Worker Found"<<endl;
+    cout<<"ID: "<<worker->data.id<<endl;
+    cout<<"Name: "<<worker->data.name<<endl; 
+  }
+  else{
+    cout<<"No available Workers"<<endl;
+  }
+      break;
 }
   
 case 10:{
-  
+   int id;
+ cout<<"Enter Staff ID: ";
+  cin>>id;
+  staff.makebusy(id);
+  break;
 }
   
 case 11:{
-  
+   int id;
+ cout<<"Enter Staff ID: ";
+  cin>>id;
+  staff.makeavailable(id);
+  break;
 }
   
 case 12:{
-  
+   int id;
+ cout<<"Enter Request ID: ";
+  cin>>id;
+  requesttree.searchrequest(id);
+  break;
 }
   
 case 13:
+  cout<<"Goodbyeee!"<<endl;
   
+  break;
+  
+  defult:
+  cout<<"Invalid choice. Try again."<<endl;
+}
+
+}while(choice!=13);
+
+return 0;
 }
 
 
