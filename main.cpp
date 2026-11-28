@@ -470,11 +470,11 @@ case 2:{
   request r;
 
   if( pendingrequests.dequeue(r)){
-    cout<<endl<<"Processing Request:"<<endl;
-    cout<<"ID"<<r.id<<endl;
-    cout<<"Customer"<<r.customername<<endl;
-    cout<<"Service"<<r.servicetype<<endl;
-    cout<<"Worker:"<<worker->data.name<<endl;
+    cout<<endl<<"Processing Request: "<<endl;
+    cout<<"ID: "<<r.id<<endl;
+    cout<<"Customer: "<<r.customername<<endl;
+    cout<<"Service: "<<r.servicetype<<endl;
+    cout<<"Worker: "<<worker->data.name<<endl;
      
     worker->data.available=false;
      
@@ -595,84 +595,6 @@ case 13:
 
 return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
