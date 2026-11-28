@@ -334,10 +334,10 @@ current->right = insert (current -> right,r);
 return current;
   }
 node*search(node*current,int id ) const {
-  if ( current == nullptr || current _> data.id == id) {
+  if ( current == nullptr || current -> data.id == id) {
 return current;
   }
-if(id<current-> data>id) {
+if(id < current->data.id) {
 return search ( current ->left,id);
   }
 return search ( current ->right,id);
