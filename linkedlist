@@ -41,6 +41,44 @@ cout<<"Staff added successfully"<<endl;
 return true;
 }
 
+staffnode* findstaff(int id) const{
+staffnode* current=head;
 
+while(current!=nullptr){
+if(current->data.id==id){
+return current;
+}
+  current=current->next;
+}
+ return nullptr;
+}
+
+bool deletestaff(int id){
+
+if(head==nullptr){
+cout<<"staff list is empty"<<endl;
+return false;
+}
+staffnode* current=head;
+staffnode* previous=nullptr;
+
+while(current != nullptr && current->data.id!=id){
+previous=current;
+current=current->next;
+}
+if(current==nullptr){
+cout<<"Staff ID not found"<<endl;
+return false;
+}
+if(previous==nullptr){
+head=current->next;
+}
+ else{
+previous->next=current->next;
+  }
+ delete current;
+cout<<"Staff deleted successfully"<<endl;
+return true;
+}
 
 
