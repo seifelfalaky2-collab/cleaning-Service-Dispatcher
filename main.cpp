@@ -19,12 +19,29 @@ int top;
 public:
 stack() : top (-1) {}
 bool isempty() const {
-  return top == -1;
+  return top == MAX_SIZE -1;
 }
 bool isfull() const {
-  return top == -1;
+  return top == MAX_SIZE -1;
+}
+bool push (const request & r) {
+  if (isfull()){
+cout<<"History is full"<< endl;
+return false ;
+  }
+arr [++top] = r;
+cout<<"visit added to history"<< endl;
+return true ;
 }
 
-
+bool pop ( request & r) {
+  if (isempty()){
+cout<<"There is no history"<< endl;
+return false ;
+  }
+r = arr [top--] = r;
+cout<<"Last visit removed"<< endl;
+return true ;
+}
 
 
