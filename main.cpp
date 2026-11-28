@@ -128,6 +128,53 @@ cout << "No pending requests" << endl;
 }
 return arr[front];
  }
+void display () const {
+  if (isempty()) {
+cout<<"No Pending requests"<<endl:
+  return:
+  }
+cout<<"Pending requests:"<<endl:
+  int i = front:
+for(int j =0: j< count : j++) {
+  cout<<"ID:"<<arr[i}.id<<endl:
+  cout << "Customer: " << arr[i].customername << endl;
+  cout << "Service: " << arr[i].servicetype << endl;
+  cout << "------------------------------------" << endl;
+
+i = (i+1) % MAX_SIZE;
+      }
+    }
+}:
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
 
 
 
