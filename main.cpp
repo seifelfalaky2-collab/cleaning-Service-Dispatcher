@@ -9,6 +9,7 @@ public:
 int id;
 string customername;
 string servicetype;
+string status;
 };
 
 class stack {
@@ -19,10 +20,13 @@ int top;
 public:
 stack() : top (-1) {}
 bool isempty() const {
-  return top == MAX_SIZE -1;
+  return top == -1;
 }
 bool isfull() const {
   return top == MAX_SIZE -1;
+}
+int size() const {
+  return top + 1;
 }
 bool push (const request & r) {
   if (isfull()){
@@ -39,7 +43,7 @@ bool pop ( request & r) {
 cout<<"There is no history"<< endl;
 return false ;
   }
-r = arr [top--] = r;
+r = arr [top--];
 cout<<"Last visit removed"<< endl;
 return true ;
 }
@@ -82,6 +86,10 @@ bool isempty() const {
 
 bool isfull() const {
   return count == MAX_SIZE;
+}
+
+int size() const {
+  return count;
 }
 
 bool enqueue(const request& r) {
@@ -327,7 +335,7 @@ return new node(r);
 if(r.id < current-> data.id ) {
 current->left = insert (current -> left,r);
   }
-else if (r.id < current-> data.id )
+else if (r.id > current-> data.id )
 {
 current->right = insert (current -> right,r);
 }
@@ -366,6 +374,14 @@ if (search(root, r.id) != nullptr) {
  root = insert(root, r);
   return true;
 }
+bool updatestatus(int id, const string& status) {
+node* result = search(root, id);
+if (result == nullptr) {
+  return false;
+}
+result->data.status = status;
+return true;
+}
 void searchrequest(int id) const {
 node* result = search(root, id);
  if (result == nullptr) {
@@ -377,6 +393,7 @@ cout << "Request found" << endl;
 cout << "ID: " << result->data.id << endl;
 cout << "Customer: " << result->data.customername << endl;
 cout << "Service: " << result->data.servicetype << endl;
+cout << "Status: " << result->data.status << endl;
     }
 };
 
@@ -421,6 +438,11 @@ do{
 switch(choice){
 case 1:{
   request r;
+
+  if(pendingrequests.isfull()){
+    cout<<"The waiting list is full"<<endl;
+    break;
+  }
   cout<<"Enter Request ID: ";
   cin>>r.id;
   
@@ -450,6 +472,8 @@ if(r.customername.empty()){
     break;
   }
 
+  r.status="Pending";
+
   if(requesttree.insertrequest(r)){
     pendingrequests.enqueue(r);
   }
@@ -461,6 +485,14 @@ if(r.customername.empty()){
 }
 
 case 2:{
+  if(pendingrequests.isempty()){
+    cout<<"No pending requests"<<endl;
+    break;
+  }
+  if(completedvisits.isfull()){
+    cout<<"History is full"<<endl;
+    break;
+  }
   staffnode* worker=staff.findAvailableWorker();
   if(worker==nullptr){
     cout<<"No available workers. Request remain in the waiting list."<<endl;
@@ -477,6 +509,8 @@ case 2:{
     cout<<"Worker: "<<worker->data.name<<endl;
      
     worker->data.available=false;
+    r.status="Completed";
+    requesttree.updatestatus(r.id,r.status);
      
     completedvisits.push(r);
   }
@@ -485,11 +519,13 @@ case 2:{
 
 case 3:{
   pendingrequests.display();
+  cout<<"Pending count: "<<pendingrequests.size()<<endl;
   break;
 }
 
 case 4:{
   completedvisits.display();
+  cout<<"Completed count: "<<completedvisits.size()<<endl;
   break;
 }
 
@@ -587,7 +623,7 @@ case 13:
   
   break;
   
-  defult:
+  default:
   cout<<"Invalid choice. Try again."<<endl;
 }
 
@@ -595,7 +631,3 @@ case 13:
 
 return 0;
 }
-
-
-
-
