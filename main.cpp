@@ -520,15 +520,20 @@ do{
   cout<<"2.Process Next Request"<<endl;
   cout<<"3.Display Pending Request"<<endl;
   cout<<"4.Display Completed Visits"<<endl;
-  cout<<"5.Add Staff"<<endl;
-  cout<<"6.Delete Staff"<<endl;
-  cout<<"7.Search Staff"<<endl;
-  cout<<"8.Display Staff"<<endl;
-  cout<<"9.Find Available Worker"<<endl;
-  cout<<"10.Make Staff Busy"<<endl;
-  cout<<"11.Make Staff Available"<<endl;
-  cout<<"12.Search Request by ID"<<endl;
-  cout<<"13.Exit"<<endl;
+  cout<<"5.pop last completed visit"<<endl;
+  cout<<"6.Top of completed visit"<<endl;
+  cout<<"7.front pending request "<<endl;
+  cout<<"8.Add Staff"<<endl;
+  cout<<"9.Delete Staff"<<endl;
+  cout<<"10.Search Staff"<<endl;
+  cout<<"11.Display Staff"<<endl;
+  cout<<"12.Find Available Worker"<<endl;
+  cout<<"13.Make Staff Busy"<<endl;
+  cout<<"14.Make Staff Available"<<endl;
+  cout<<"15.Search Request by ID"<<endl;
+  cout<<"16.Delete Request by ID "<<endl;
+  cout<<"17.Display requests tree"<<endl;
+  cout<<"18.Exit"<<endl;
   cout<<endl<<"Enter your choice: ";
   cin>>choice;
 
@@ -600,7 +605,7 @@ case 2:{
 
   if( pendingrequests.dequeue(r)){
     cout<<endl<<"Processing Request: "<<endl;
-    cout<<"ID: "<<r.id<<endl;
+    cout<<"Id: "<<r.id<<endl;
     cout<<"Customer: "<<r.customername<<endl;
     cout<<"Service: "<<r.servicetype<<endl;
     cout<<"Worker: "<<worker->data.name<<endl;
@@ -625,8 +630,37 @@ case 4:{
   cout<<"Completed count: "<<completedvisits.size()<<endl;
   break;
 }
-
+  
 case 5:{
+ request r;
+if(completedvisits.pop(r)){
+cout<<"Successfully removed last completed visit"<<endl;
+cout<<"Id:"<<r.id<<" | Customer"<<r.customername<<" | Service:"<<r.servicetype<<endl;
+  }
+  break;
+}
+
+case 6:{
+if(completedvisits.isempty()){
+cout<<"There is no history"<<endl;
+  }
+request r=completedvisits.peek();
+cout<<"--last completed visit--"<<endl;
+cout<<"Id:"<<r.id<<" | Customer:"<<r.customername<<" | Service:"<<r.servicetype<<endl;
+  break;
+}
+
+case 7:{
+  if(pendingrequests.isempty()){
+cout<<"No pending requests"<<endl;
+  }
+request r=pendingrequests.peek();
+cout<<"--next pending request--"<<endl;
+cout<<"Id:"<<r.id<<"\nCustomer:"<<r.customername<<"\nService:"<<r.servicetype<<endl;
+break;
+}
+  
+case 8:{
   int id;
   string name;
   int status;
@@ -657,7 +691,7 @@ case 5:{
   break;
 }
   
-case 6:{
+case 9:{
   int id;
  cout<<"Enter Staff ID to delete: ";
   cin>>id;
@@ -665,7 +699,7 @@ case 6:{
   break;
 }
   
-case 7:{
+case 10:{
    int id;
  cout<<"Enter Staff ID to search: ";
   cin>>id;
@@ -673,12 +707,12 @@ case 7:{
   break;
 }
   
-case 8:{
+case 11:{
    staff.display();
   break;
 }
   
-case 9:{
+case 12:{
   staffnode* worker=staff.findAvailableWorker();
   if(worker!=nullptr){
     cout<<endl<<"Available Worker Found"<<endl;
@@ -691,7 +725,7 @@ case 9:{
       break;
 }
   
-case 10:{
+case 13:{
    int id;
  cout<<"Enter Staff ID: ";
   cin>>id;
@@ -699,7 +733,7 @@ case 10:{
   break;
 }
   
-case 11:{
+case 14:{
    int id;
  cout<<"Enter Staff ID: ";
   cin>>id;
@@ -707,24 +741,58 @@ case 11:{
   break;
 }
   
-case 12:{
-   int id;
- cout<<"Enter Request ID: ";
-  cin>>id;
-  requesttree.searchrequest(id);
-  break;
+case 15:{
+int id;
+cout<<"Enter Request ID: ";
+cin>>id;
+requesttree.searchrequest(id);
+break;
+}
+
+case 16:{
+int id;
+cout<<"Enter Request ID to delete: ";
+cin>>id;
+requesttree.deleterequest(id);
+break;
+}
+
+case 17:{
+int tc;
+cout<<endl<<"Choose display form"<<endl;
+cout<<"1.inorder traversal"<<endl;
+cout<<"2.preorder traversal"<<endl;
+cout<<"3.postorder traversal"<<endl;
+cout<<"Enter your choice: "<<endl;
+cin>>tc;
+switch(tc){
+case 1:
+requesttree.inorder();
+break; 
+  
+case 2:
+requesttree.preorder();
+break;
+  
+case 3:
+requesttree.postorder();
+break;
+
+default:
+cout<<"invaild choice."<<endl;
+}
+break;
 }
   
-case 13:
+case 18:
   cout<<"Goodbyeee!"<<endl;
-  
   break;
   
   default:
   cout<<"Invalid choice. Try again."<<endl;
 }
 
-}while(choice!=13);
+}while(choice!=18);
 
 return 0;
 }
