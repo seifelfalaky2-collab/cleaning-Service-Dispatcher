@@ -360,10 +360,10 @@ node* deletenode(node* current, int id){
   if ( current == nullptr) {
 return current;
   }
-if(r.id < current-> data.id ) {
+if(id < current-> data.id ) {
 current->left = deletenode(current->left,id);
   }
-else if (r.id > current-> data.id )
+else if (id > current-> data.id )
 {
 current->right = deletenode(current->right,id);
 }
