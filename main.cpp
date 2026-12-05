@@ -458,7 +458,7 @@ cout << "Customer: " << result->data.customername << endl;
 cout << "Service: " << result->data.servicetype << endl;
 cout << "Status: " << result->data.status << endl;
 }
-bool deleterequest(){
+bool deleterequest(int id){
 if(!requestexists(id)){
   cout << "Request not found" << endl;
 return false;
