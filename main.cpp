@@ -767,15 +767,15 @@ cout<<"Enter your choice: "<<endl;
 cin>>tc;
 switch(tc){
 case 1:
-requesttree.inorder();
+requesttree.displayinorder();
 break; 
   
 case 2:
-requesttree.preorder();
+requesttree.displaypreorder();
 break;
   
 case 3:
-requesttree.postorder();
+requesttree.displaypostorder();
 break;
 
 default:
