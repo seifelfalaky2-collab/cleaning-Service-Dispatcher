@@ -497,12 +497,14 @@ return ;
 };
 
 int main(){
-
 stack completedvisits;
 queue pendingrequests;
 stafflist staff;  
 bst requesttree;
-
+request customersrequest[MAX_SIZE];
+int requestcount=0;  
+int nextrequestid=1;
+  
 staff.addstaff(1,"saif",true);  
 staff.addstaff(2,"Esaf",true);  
 staff.addstaff(3,"Khaled",false);  
