@@ -10,6 +10,8 @@ int id;
 string customername;
 string servicetype;
 string status;
+string address;
+double price;
 };
 
 class stack {
