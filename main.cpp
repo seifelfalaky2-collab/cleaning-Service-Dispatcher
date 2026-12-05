@@ -333,23 +333,87 @@ if ( current == nullptr) {
 return new node(r);
   }
 if(r.id < current-> data.id ) {
-current->left = insert (current -> left,r);
+current->left = insert (current->left,r);
   }
-else if (r.id > current-> data.id )
+else if (r.id > current->data.id )
 {
-current->right = insert (current -> right,r);
+current->right = insert (current->right,r);
 }
 return current;
   }
 node*search(node*current,int id ) const {
-  if ( current == nullptr || current -> data.id == id) {
+  if ( current == nullptr || current->data.id == id) {
 return current;
   }
 if(id < current->data.id) {
-return search ( current ->left,id);
+return search ( current->left,id);
   }
-return search ( current ->right,id);
+return search ( current->right,id);
   }
+node* findmin(node* current)const{
+  while(current !=nullptr && current->left !=nullptr){
+    current =current->left;
+  }
+  return current;
+}
+node* deletenode(node* current, int id){
+  if ( current == nullptr) {
+return current;
+  }
+if(r.id < current-> data.id ) {
+current->left = deletenode(current->left,id);
+  }
+else if (r.id > current-> data.id )
+{
+current->right = deletenode(current->right,id);
+}
+else{
+if(current->left==nullptr && current->right==nullptr){
+  delete current;
+  return nullptr;
+}
+else if(current->left==nullptr){
+node* temp=current->right;
+  delete current;
+  return temp;
+}
+else if(current->right==nullptr){
+node* temp=current->left;
+  delete current;
+  return temp;
+}
+  node* temp=findmin(current->right);
+  current->data=temp->data;
+  current->right=deletenode(current->right,temp->data.id);
+}
+return current;
+}
+void inorder(node* current){
+   if ( current == nullptr) {
+return;
+  }
+inorder(current->left);
+cout<<"Id: "<<current->data.id<<" | Customer: "<<current->data.customername<<" | Service: "<<current->data.servicetype<<" | Status:"<<current->data.status<<endl<<"****"<<endl;
+inorder(current->right);
+}
+void preorder(node* current){
+   if ( current == nullptr) {
+return;
+  }
+cout<<"Id: "<<current->data.id<<" | Customer: "<<current->data.customername<<" | Service: "<<current->data.servicetype<<" | Status:"<<current->data.status<<endl<<"****"<<endl;
+preorder(current->left);
+preorder(current->right);
+}
+
+void postorder(node* current){
+   if ( current == nullptr) {
+return;
+  }
+postorder(current->left);
+postorder(current->right);
+cout<<"Id: "<<current->data.id<<" | Customer: "<<current->data.customername<<" | Service: "<<current->data.servicetype<<" | Status:"<<current->data.status<<endl<<"****"<<endl;
+}
+
 void destroy(node* current) {
 if (current == nullptr) {
 return;
@@ -388,13 +452,46 @@ node* result = search(root, id);
 cout << "Request not found" << endl;
 return;
  }
-  
 cout << "Request found" << endl;
 cout << "ID: " << result->data.id << endl;
 cout << "Customer: " << result->data.customername << endl;
 cout << "Service: " << result->data.servicetype << endl;
 cout << "Status: " << result->data.status << endl;
-    }
+}
+bool deleterequest(){
+if(!requestexists(id)){
+  cout << "Request not found" << endl;
+return false;
+}
+root=deletenode(root,id);
+cout << "Request deleted" << endl;
+return true;
+}
+void displayinorder(){
+  if(root==nullptr){
+    cout << "Request tree is empty" << endl;
+return ;
+  }
+ cout << "---Inorder requests---" << endl;
+  inorder(root);
+}
+void displaypreorder(){
+  if(root==nullptr){
+    cout << "Request tree is empty" << endl;
+return ;
+  }
+ cout << "---Preorder requests---" << endl;
+  preorder(root);
+}
+void displaypostorder(){
+  if(root==nullptr){
+    cout << "Request tree is empty" << endl;
+return ;
+  }
+ cout << "---Inorder requests---" << endl;
+ postorder(root);
+}
+
 };
 
 int main(){
