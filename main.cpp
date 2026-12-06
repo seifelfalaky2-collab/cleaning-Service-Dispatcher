@@ -511,86 +511,129 @@ staff.addstaff(3,"Khaled",false);
 staff.addstaff(4,"Omar",true);  
 staff.addstaff(5,"Anton",false);
 
-int choice;
+int mchoice;
+do{
+cout<<endl<<"================="<<endl;
+cout<<endl<<"CLEANING SERVICE DISPATCHER"<<endl;
+cout<<endl<<"================="<<endl;
+cout<<endl<<"---Main Menu---"<<endl;
+cout<<"1.Customer"<<endl;
+cout<<"2.Admin"<<endl;
+cout<<"3.Exit"<<endl;
+cout<<"Enter your choice: "<<endl;
+cin>>mchoice;
+
+switch (mchoice){
+case 1:{
+  int servicechoice,confirmchoice;
+cout<<"---Customer menu---"<<endl;
+request r;
+ 
+cout<<"Enter Customer Name: ";
+getline(cin>>ws,r.customername);
+if(r.customername.empty()){
+cout<<"Customer name cannot be empty"<<endl;
+ break;
+}
+cout<<"Enter Address: ";
+getline(cin>>ws,r.address);
+
+cout<<endl<<"----Avaliable Services----"<<endl;
+cout<<"1.Home cleaning   - price: 1000 "<<endl;
+cout<<"2.Pool cleaning   - price: 1870"<<endl;
+cout<<"3.Car cleaning   - price: 790 "<<endl;
+cout<<"Choose service:  "<<endl;
+cin>>servicechoice;
+
+switch(servicechoice){
+  case 1:
+  r.servicetype="Home cleaning";
+  r.price=1000;
+  break;
+  
+  case 2:
+  r.servicetype="Pool cleaning";
+  r.price=1870;    
+  break;
+  
+  case 3:
+  r.servicetype="Car cleaning";
+  r.price=790;    
+  break;
+
+  default:
+  cout<<"invaild choice"<<endl;
+  break;
+}  
+
+if(servicechoice>=1 && servicechoice<=3){
+cout<<endl<<"---Request summary--- "<<endl;
+cout<<"Customer name: "<<r.customername<<endl<<"Address: "<<r.address<<endl<<"Service: "<<r.servicetype<<endl<<"Price: "<<r.price<<endl; 
+cout<<"1.Confirm request"<<endl;
+cout<<"2.Cancel request"<<endl;
+cout<<"Enter choice: "<<endl;
+cin>>confirmchoice;
+
+if(confirmchoice==1){
+  if(requestcount<MAX_SIZE){
+r.id=nextrequestid++;
+r.status="Pending";
+customersrequest[requestcount]=r;
+requestcount++;
+cout<<"Request submitted"<<endl;
+cout<<"Your request id:"<<r.id<<endl;  
+}
+else{
+    cout<<"Sorry request list is full.Try again later."<<endl;
+  }
+}
+else if(confirmchoice==2){
+cout<<"Request cancelled"<<endl;
+}
+else{
+  cout<<"Invaild choice.Order not submitted."<<endl;
+ }
+}
+break;
+}
+  
+case 2:{
+string pass;
+cout<<"Enter admin password: "<<endl;
+cin>>pass;
+  if(pass=="12345"){
+cout<<"--Welcome to admin menu-- "<<endl;
+int achoice;
 
 do{
-  cout<<endl<<"================="<<endl;
+cout<<"1.Sort and register requests"<<endl;
+cout<<"2.Process Next Request"<<endl;
+cout<<"3.Display Pending Request"<<endl;
+cout<<"4.Display Completed Visits"<<endl;
+cout<<"5.pop last completed visit"<<endl;
+cout<<"6.Top of completed visit"<<endl;
+cout<<"7.front pending request "<<endl;
+cout<<"8.Add Staff"<<endl;
+cout<<"9.Delete Staff"<<endl;
+cout<<"10.Search Staff"<<endl;
+cout<<"11.Display Staff"<<endl;
+cout<<"12.Find Available Worker"<<endl;
+cout<<"13.Make Staff Busy"<<endl;
+cout<<"14.Make Staff Available"<<endl;
+cout<<"15.Search Request by ID"<<endl;
+cout<<"16.Delete Request by ID "<<endl;
+cout<<"17.Display requests tree"<<endl;
+cout<<"18.Back to main menu"<<endl;
+cout<<endl<<"Enter your choice: ";
+cin>>achoice;
 
-  cout<<endl<<"CLEANING SERVICE DISPATCHER"<<endl;
+switch (achoice){
+  case 1:{
 
-  cout<<endl<<"================="<<endl;
-
-  cout<<"1.Add Service Request"<<endl;
-  cout<<"2.Process Next Request"<<endl;
-  cout<<"3.Display Pending Request"<<endl;
-  cout<<"4.Display Completed Visits"<<endl;
-  cout<<"5.pop last completed visit"<<endl;
-  cout<<"6.Top of completed visit"<<endl;
-  cout<<"7.front pending request "<<endl;
-  cout<<"8.Add Staff"<<endl;
-  cout<<"9.Delete Staff"<<endl;
-  cout<<"10.Search Staff"<<endl;
-  cout<<"11.Display Staff"<<endl;
-  cout<<"12.Find Available Worker"<<endl;
-  cout<<"13.Make Staff Busy"<<endl;
-  cout<<"14.Make Staff Available"<<endl;
-  cout<<"15.Search Request by ID"<<endl;
-  cout<<"16.Delete Request by ID "<<endl;
-  cout<<"17.Display requests tree"<<endl;
-  cout<<"18.Exit"<<endl;
-  cout<<endl<<"Enter your choice: ";
-  cin>>choice;
-
-switch(choice){
-case 1:{
-  request r;
-
-  if(pendingrequests.isfull()){
-    cout<<"The waiting list is full"<<endl;
     break;
   }
-  cout<<"Enter Request ID: ";
-  cin>>r.id;
   
-  if(r.id<=0){
-    cout<<"Request ID must be positive"<<endl;
-    break;
-  }
-
-  if(requesttree.requestexists(r.id)){
-    cout<<"Request ID already exist . Please use another ID"<<endl;
-    break;
-  }
-
-  cout<<"Enter Customer Name: ";
-  getline(cin>>ws,r.customername);
-  
-if(r.customername.empty()){
-    cout<<"Customer name cannot be empty"<<endl;
-    break;
-  }
-
-  cout<<"Enter Service Type: ";
-  getline(cin>>ws,r.servicetype);
-  
- if(r.servicetype.empty()){
-    cout<<"Service type cannot be empty"<<endl;
-    break;
-  }
-
-  r.status="Pending";
-
-  if(requesttree.insertrequest(r)){
-    pendingrequests.enqueue(r);
-  }
-   else{
-     cout<<"This request ID already exist"<<endl;
-   
-   }
-  break;
-}
-
-case 2:{
+  case 2:{
   if(pendingrequests.isempty()){
     cout<<"No pending requests"<<endl;
     break;
@@ -640,40 +683,44 @@ case 5:{
 if(completedvisits.pop(r)){
 cout<<"Successfully removed last completed visit"<<endl;
 cout<<"Id:"<<r.id<<" | Customer"<<r.customername<<" | Service:"<<r.servicetype<<endl;
+  }else{
+  cout<<"No history to remove."<<endl;
   }
   break;
 }
-
+  
 case 6:{
 if(completedvisits.isempty()){
 cout<<"There is no history"<<endl;
-  }
+  }else{
 request r=completedvisits.peek();
 cout<<"--last completed visit--"<<endl;
 cout<<"Id:"<<r.id<<" | Customer:"<<r.customername<<" | Service:"<<r.servicetype<<endl;
-  break;
 }
-
-case 7:{
-  if(pendingrequests.isempty()){
-cout<<"No pending requests"<<endl;
-  }
-request r=pendingrequests.peek();
-cout<<"--next pending request--"<<endl;
-cout<<"Id:"<<r.id<<"\nCustomer:"<<r.customername<<"\nService:"<<r.servicetype<<endl;
 break;
 }
   
-case 8:{
-  int id;
-  string name;
-  int status;
+case 7:{
+if(pendingrequests.isempty()){
+cout<<"No pending requests"<<endl;
+ }else{
+request r=pendingrequests.peek();
+cout<<"--next pending request--"<<endl;
+cout<<"Id:"<<r.id<<"\nCustomer:"<<r.customername<<"\nService:"<<r.servicetype<<endl;
+  }
+break;
+}
 
-  cout<<"Enter Staff ID: ";
-  cin>>id;
-  if(id<=0){
-    cout<<"Staff ID must be positive"<<endl;
-    break;
+case 8:{
+int id;
+string name;
+int status;
+
+cout<<"Enter Staff ID: ";
+cin>>id;
+if(id<=0){
+ cout<<"Staff ID must be positive"<<endl;
+  break;
   }
 
   cout<<"Enter Staff name: ";
@@ -688,27 +735,27 @@ case 8:{
   cin>>status;
   
   if(status!=0 && status!=1){
-    cout<<"Status must be 1 or 0"<<endl;
-    break;
+  cout<<"Status must be 1 or 0"<<endl;
+  break;
   }
   staff.addstaff(id,name,status==1);
   break;
 }
   
 case 9:{
-  int id;
- cout<<"Enter Staff ID to delete: ";
-  cin>>id;
-  staff.deletestaff(id);
+int id;
+cout<<"Enter Staff ID to delete: ";
+cin>>id;
+staff.deletestaff(id);
   break;
 }
   
 case 10:{
-   int id;
- cout<<"Enter Staff ID to search: ";
-  cin>>id;
-  staff.searchstaff(id);
-  break;
+int id;
+cout<<"Enter Staff ID to search: ";
+cin>>id;
+staff.searchstaff(id);
+break;
 }
   
 case 11:{
@@ -717,32 +764,32 @@ case 11:{
 }
   
 case 12:{
-  staffnode* worker=staff.findAvailableWorker();
-  if(worker!=nullptr){
-    cout<<endl<<"Available Worker Found"<<endl;
-    cout<<"ID: "<<worker->data.id<<endl;
-    cout<<"Name: "<<worker->data.name<<endl; 
+staffnode* worker=staff.findAvailableWorker();
+if(worker!=nullptr){
+  cout<<endl<<"Available Worker Found"<<endl;
+  cout<<"ID: "<<worker->data.id<<endl;
+  cout<<"Name: "<<worker->data.name<<endl; 
   }
   else{
     cout<<"No available Workers"<<endl;
   }
-      break;
+  break;
 }
   
 case 13:{
-   int id;
- cout<<"Enter Staff ID: ";
-  cin>>id;
-  staff.makebusy(id);
-  break;
+int id;
+cout<<"Enter Staff ID: ";
+cin>>id;
+staff.makebusy(id);
+break;
 }
   
 case 14:{
-   int id;
- cout<<"Enter Staff ID: ";
-  cin>>id;
-  staff.makeavailable(id);
-  break;
+int id;
+cout<<"Enter Staff ID: ";
+cin>>id;
+staff.makeavailable(id);
+break;
 }
   
 case 15:{
@@ -789,14 +836,29 @@ break;
 }
   
 case 18:
-  cout<<"Goodbyeee!"<<endl;
+  cout<<"Exit to main menu"<<endl;
   break;
   
-  default:
-  cout<<"Invalid choice. Try again."<<endl;
-}
+default:
+cout<<"Invalid choice. Try again."<<endl;
+  } 
+}while(achoice!=18);
 
-}while(choice!=18);
+}else
+{
+cout<<"Wrong password! return to main menu. "<<endl;
+}
+break;
+}
+  
+case 3:
+cout<<"Exit"<<endl;
+break;
+default:
+cout<<"Invalid choice"<<endl;
+} 
+}while(mchoice !=3);  
+
 
 return 0;
 }
