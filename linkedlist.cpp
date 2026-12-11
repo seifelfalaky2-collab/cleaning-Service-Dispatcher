@@ -1,6 +1,8 @@
+#include<iostream>
+#include<string>
 struct staff{
-int id;
-string name;
+int staffid;
+string staffname;
 bool available;
 };
 
@@ -9,20 +11,22 @@ staff data;
 staffnode* next;
 };
 
-class stafflist{
+class listOFstaff{
 private:
 staffnode* head;
 public:
-stafflist():head(nullptr){}
-bool addstaff(int id,const string& name,bool available){
+listOFstaff(){
+head=nullptr;
+}
+bool addstaff(int id,string name,bool available){
 if(findstaff(id)!=nullptr){
 cout<<"Staff ID already exists"<<endl;
 return false;
 }
 
 staffnode* newnode= new staffnode;
-newnode->data.id=id;
-newnode->data.name=name;
+newnode->data.staffid=id;
+newnode->data.staffname=name;
 newnode->data.available=available;
 newnode->next=nullptr;
 
@@ -32,7 +36,7 @@ head=newnode;
 else{
 staffnode* current=head;
 
-while(current->next!=nulptr){
+while(current->next!=nullptr){
 current = current->next;
 }
 current->next=newnode;
@@ -41,11 +45,11 @@ cout<<"Staff added successfully"<<endl;
 return true;
 }
 
-staffnode* findstaff(int id) const{
+staffnode* findstaff(int id){
 staffnode* current=head;
 
 while(current!=nullptr){
-if(current->data.id==id){
+if(current->data.staffid==id){
 return current;
 }
   current=current->next;
@@ -54,7 +58,6 @@ return current;
 }
 
 bool deletestaff(int id){
-
 if(head==nullptr){
 cout<<"staff list is empty"<<endl;
 return false;
@@ -62,7 +65,7 @@ return false;
 staffnode* current=head;
 staffnode* previous=nullptr;
 
-while(current != nullptr && current->data.id!=id){
+while(current != nullptr && current->data.staffid!=id){
 previous=current;
 current=current->next;
 }
@@ -81,25 +84,21 @@ cout<<"Staff deleted successfully"<<endl;
 return true;
 }
 
-void searchstaff(int id) const{
+void searchstaff(int id){
 staffnode* current= findstaff(id);
-
 if(current==nullptr){
 cout<<"Staff ID not found"<<endl;
 return;
 }
-
 cout<<endl<<"Staff found"<<endl;
-cout<<"ID:"<<current->data.id<<endl;
-cout<<"Name:"<<current->data.name<<endl;
+cout<<"ID:"<<current->data.staffid<<endl;
+cout<<"Name:"<<current->data.staffname<<endl;
 cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
 }
 
-staffnode* findAvailableWorker()const{
+staffnode* findAvailableWorker(){
 staffnode* current=head;
-
 while(current!=nullptr){
-
 if(current->data.available){
 return current;
 }
@@ -110,12 +109,10 @@ return nullptr;
 
 bool makebusy(int id){
 staffnode* current= findstaff(id);
-
 if(current==nullptr){
 cout<<"Staff ID not found"<<endl;
 return false;
 }
-
 if(!current->data.available){
 cout<<"Staff is already busy"<<endl;
 return false;
@@ -127,18 +124,16 @@ return true;
 
 bool makeavailable(int id){
 staffnode* current= findstaff(id);
-
 if(current==nullptr){
 cout<<"Staff ID not found"<<endl;
 return false;
 }
-
 current->data.available=true;
 cout<<"Staff status changed to Available"<<endl;
 return true;
 }
 
-void display()const{
+void display(){
 if(head==nullptr){
 cout<<"There is no staff"<<endl;
 return ;
@@ -147,22 +142,11 @@ cout<<"--Staff Availability--"<<endl;
 staffnode* current= head;
 
 while(current!=nullptr){
-cout<<"Staff ID:"<<current->data.id<<endl;
-cout<<"Name:"<<current->data.name<<endl;
+cout<<"Staff ID:"<<current->data.staffid<<endl;
+cout<<"Name:"<<current->data.staffname<<endl;
 cout<<"Status:"<<(current->data.available?"Available":"Busy")<<endl;
 cout<<"--------"<<endl;
 current=current->next;
 }
 }
-
-~stafflist(){
- while(head!=nullptr){
-   staffnode* temp=head;
-   head=head->next;
-   delete temp;
-      }
-   }
 };
-
-
-
