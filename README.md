@@ -11,13 +11,7 @@ request to the first available worker, completes it, and keeps a history of the
 completed visits.
 
 Source files (Source_Code/):
-    request.h         class detailsOFrequest (the request record), MAX_SIZE
-    stack.h           class finishedrequststack
-    queue.h           class requestqueue
-    stafflist.h       struct staff, staffnode and class listOFstaff
-    bst.h             class bstrequest
-    sortrequests.h/.cpp  insertion sort of the pending queue by price
-    main.cpp          main(): menus, customer flow and admin menu
+    main.cpp   the whole program in one file: all classes, the insertion sort and main()
 
 Data structures (all implemented manually, no STL containers for them):
   - Stack        class finishedrequststack   history of completed visits (LIFO)
